@@ -1608,7 +1608,9 @@ window.ColdStorageHeatLoad = window.ColdStorageHeatLoad || {};
     const dT_abs = Math.abs(T_outside - T_room);
     const Df = dT_abs > 11 ? 0.8 : 1.1;
 
-    const totalOpenSec = (opening.openTimeSec || 0) * (opening.cyclesPerDay || 0);
+    // Dt = (P·θp + 60·θo) / (3600·θd) — ASHRAE Refrigeration Ch.24 (như NASA-CALC-L01):
+    //   P = lần mở/ngày, θp = giây đóng/mở mỗi lần, θo = phút cửa đứng mở/ngày, θd = 24 h.
+    const totalOpenSec = (opening.openTimeSec || 0) * (opening.cyclesPerDay || 0) + 60 * (opening.standOpenMin || 0);
     const Dt = Math.min(totalOpenSec / (24 * 3600), 1);
     const eta = opening.protectionEff !== undefined ? opening.protectionEff : 0;
 
@@ -2173,7 +2175,7 @@ window.CSHL_I18N = (function () {
       climateBorrowedTemplate: '<br>⚠ MƯỢN dữ liệu từ {province} — QCVN không có trạm khí tượng riêng cho tỉnh này.',
 
       secGeom: 'Hình dạng & kích thước', shapeRect: 'Chữ nhật', shapeLshape: 'Khuyết góc (6 cạnh)', shapeUshape: 'Chữ U (8 cạnh)',
-      lengthL: 'Chiều dài L (m)', widthW: 'Chiều rộng W (m)', heightH: 'Chiều cao H (m)',
+      lengthL: 'Chiều dài trong L (m, lòng kho)', widthW: 'Chiều rộng trong W (m, lòng kho)', heightH: 'Chiều cao trong H (m, lòng kho)',
       ls_L1: 'L1 — Tổng chiều dài (m)', ls_W1: 'W1 — Tổng chiều rộng (m)',
       ls_L3: 'L3 — Dài góc cắt (m)', ls_W2: 'W2 — Rộng góc cắt (m)',
       us_L1: 'L1 — Tổng chiều dài (m)', us_W1: 'W1 — Tổng chiều rộng (m)',
@@ -2224,7 +2226,7 @@ window.CSHL_I18N = (function () {
       openingTypeSelectLabel: 'Chọn loại (Database)', openingHeightLabel: 'Cao (m)', openingWidthLabel: 'Rộng (m)',
       openingCountLabel: 'Số lượng', mechanismLabel: 'Cơ chế xâm nhập',
       mechanismAirExchange: 'Air exchange (Gosney-Olama, chu kỳ đóng/mở)', mechanismFlow: 'Flow through doorway (lỗ hở cố định, vận tốc gió)',
-      cyclesPerDayLabel: 'Lần mở/ngày', openTimeSecLabel: 'Thời gian mở/lần (s)', protectionEffLabel: 'Hiệu quả bảo vệ (0-1)',
+      cyclesPerDayLabel: 'Lần mở/ngày', openTimeSecLabel: 'Thời gian đóng/mở mỗi lần θp (s)', standOpenMinLabel: 'Thời gian cửa đứng mở θo (phút/ngày)', protectionEffLabel: 'Hiệu quả bảo vệ (0-1)',
       avgVelocityLabel: 'Vận tốc gió TB (m/s)', hoursOpenLabel: 'Giờ mở/ngày',
 
       secInternal: 'Tải nội bộ — Nhân sự & chiếu sáng', nPeopleLabel: 'Số người', tPeopleLabel: 'Giờ làm/ngày',
@@ -2348,7 +2350,7 @@ window.CSHL_I18N = (function () {
       fieldWarehouseVehicleAllowedLabel: 'Loại xe nâng cho phép (cách nhau bởi dấu phẩy)', fieldWarehouseVehicleDefaultLabel: 'Xe nâng mặc định',
       fieldWarehouseForkliftCountLabel: 'Số lượng xe nâng', fieldWarehouseNoteLabel: 'Ghi chú',
       fieldWarehouseOpeningsLabel: 'Danh sách cửa preset (JSON)',
-      fieldWarehouseOpeningsHelp: 'Mảng JSON các cửa, mỗi phần tử: {"doorType","w","h","count","mechanism","cyclesPerDay","openTimeSec","protectionEff"}. doorType phải trùng tên trong Database "Cửa & lỗ thông gió". Sau khi bạn đối chiếu với dự án thực tế, sửa số liệu tại đây để lần áp preset sau sẽ dùng giá trị đã cập nhật.',
+      fieldWarehouseOpeningsHelp: 'Mảng JSON các cửa, mỗi phần tử: {"doorType","w","h","count","mechanism","cyclesPerDay","openTimeSec","standOpenMin","protectionEff"}. doorType phải trùng tên trong Database "Cửa & lỗ thông gió". Sau khi bạn đối chiếu với dự án thực tế, sửa số liệu tại đây để lần áp preset sau sẽ dùng giá trị đã cập nhật.',
       fieldRackConfigNameLabel: 'Tên cấu hình (key, vd: default)',
       fieldRackPalletDepthLabel: 'Độ sâu 1 pallet trong kệ (m)', fieldRackBayWidthLabel: 'Chiều rộng module kệ (m, chứa 2 pallet)', fieldRackAisleLabel: 'Chiều rộng lối đi (m)',
       fieldRackWallClearanceLabel: 'Khoảng cách mép tường (m)', fieldRackFlueGapLabel: 'Khe lưng kệ back-to-back (m)',
@@ -2496,7 +2498,7 @@ window.CSHL_I18N = (function () {
       climateBorrowedTemplate: '<br>⚠ BORROWED data from {province} — QCVN has no dedicated weather station for this province.',
 
       secGeom: 'Shape & Dimensions', shapeRect: 'Rectangle', shapeLshape: 'L-shape (6 sides)', shapeUshape: 'U-shape (8 sides)',
-      lengthL: 'Length L (m)', widthW: 'Width W (m)', heightH: 'Height H (m)',
+      lengthL: 'Inside length L (m)', widthW: 'Inside width W (m)', heightH: 'Inside height H (m)',
       ls_L1: 'L1 — Overall length (m)', ls_W1: 'W1 — Overall width (m)',
       ls_L3: 'L3 — Cutout length (m)', ls_W2: 'W2 — Cutout width (m)',
       us_L1: 'L1 — Overall length (m)', us_W1: 'W1 — Overall width (m)',
@@ -2547,7 +2549,7 @@ window.CSHL_I18N = (function () {
       openingTypeSelectLabel: 'Select type (Database)', openingHeightLabel: 'Height (m)', openingWidthLabel: 'Width (m)',
       openingCountLabel: 'Quantity', mechanismLabel: 'Infiltration mechanism',
       mechanismAirExchange: 'Air exchange (Gosney-Olama, cyclic open/close)', mechanismFlow: 'Flow through doorway (fixed opening, wind velocity)',
-      cyclesPerDayLabel: 'Cycles/day', openTimeSecLabel: 'Open time/cycle (s)', protectionEffLabel: 'Protection effectiveness (0-1)',
+      cyclesPerDayLabel: 'Cycles/day', openTimeSecLabel: 'Door open-close time per passage θp (s)', standOpenMinLabel: 'Door stand-open time θo (min/day)', protectionEffLabel: 'Protection effectiveness (0-1)',
       avgVelocityLabel: 'Avg wind velocity (m/s)', hoursOpenLabel: 'Hours open/day',
 
       secInternal: 'Internal Load — Personnel & Lighting', nPeopleLabel: 'Number of people', tPeopleLabel: 'Working hours/day',
@@ -2671,7 +2673,7 @@ window.CSHL_I18N = (function () {
       fieldWarehouseVehicleAllowedLabel: 'Allowed forklift types (comma-separated)', fieldWarehouseVehicleDefaultLabel: 'Default forklift',
       fieldWarehouseForkliftCountLabel: 'Forklift count', fieldWarehouseNoteLabel: 'Note',
       fieldWarehouseOpeningsLabel: 'Preset door list (JSON)',
-      fieldWarehouseOpeningsHelp: 'JSON array of doors, each item: {"doorType","w","h","count","mechanism","cyclesPerDay","openTimeSec","protectionEff"}. doorType must match a name in the "Doors & Vents" Database. After you validate against real projects, edit the numbers here so future preset applications use your updated values.',
+      fieldWarehouseOpeningsHelp: 'JSON array of doors, each item: {"doorType","w","h","count","mechanism","cyclesPerDay","openTimeSec","standOpenMin","protectionEff"}. doorType must match a name in the "Doors & Vents" Database. After you validate against real projects, edit the numbers here so future preset applications use your updated values.',
       fieldRackConfigNameLabel: 'Config name (key, e.g. default)',
       fieldRackPalletDepthLabel: 'Pallet depth in rack (m)', fieldRackBayWidthLabel: 'Rack bay width (m, holds 2 pallets)', fieldRackAisleLabel: 'Aisle width (m)',
       fieldRackWallClearanceLabel: 'Wall clearance (m)', fieldRackFlueGapLabel: 'Back-to-back flue gap (m)',
@@ -3363,7 +3365,7 @@ window.CSHL_UI = (function () {
     openingsList.push({
       id: id, refType: first ? first.name : '', kind: 'door',
       w: 2.4, h: 4.5, count: 1, mechanism: 'air_exchange',
-      openTimeSec: (first ? first.factor_s_per_m : 1) * 2.4, cyclesPerDay: 100, protectionEff: 0.5,
+      openTimeSec: (first ? first.factor_s_per_m : 1) * 2.4, cyclesPerDay: 100, standOpenMin: 0, protectionEff: 0.5,
       hoursOpenPerDay: 24, avgVelocity: 1.2
     });
     renderOpeningsList();
@@ -3394,6 +3396,7 @@ window.CSHL_UI = (function () {
         (op.mechanism === 'air_exchange' ?
           '<div><div class="flabel">' + t('cyclesPerDayLabel') + '</div><input type="number" step="5" value="' + op.cyclesPerDay + '" onchange="CSHL_UI.updateOpeningField(' + op.id + ",'cyclesPerDay',this.value)\"></div>" +
           '<div><div class="flabel">' + t('openTimeSecLabel') + '</div><input type="number" step="0.25" value="' + op.openTimeSec + '" onchange="CSHL_UI.updateOpeningField(' + op.id + ",'openTimeSec',this.value)\"></div>" +
+          '<div><div class="flabel">' + t('standOpenMinLabel') + '</div><input type="number" step="1" min="0" value="' + (op.standOpenMin || 0) + '" onchange="CSHL_UI.updateOpeningField(' + op.id + ",'standOpenMin',this.value)\"></div>" +
           '<div><div class="flabel">' + t('protectionEffLabel') + '</div><input type="number" step="0.05" min="0" max="1" value="' + op.protectionEff + '" onchange="CSHL_UI.updateOpeningField(' + op.id + ",'protectionEff',this.value)\"></div>" :
           '<div><div class="flabel">' + t('avgVelocityLabel') + '</div><input type="number" step="0.1" value="' + op.avgVelocity + '" onchange="CSHL_UI.updateOpeningField(' + op.id + ",'avgVelocity',this.value)\"></div>" +
           '<div><div class="flabel">' + t('hoursOpenLabel') + '</div><input type="number" step="1" min="0" max="24" value="' + op.hoursOpenPerDay + '" onchange="CSHL_UI.updateOpeningField(' + op.id + ",'hoursOpenPerDay',this.value)\"></div>") +
@@ -3413,7 +3416,7 @@ window.CSHL_UI = (function () {
   function updateOpeningField(id, field, value) {
     const op = openingsList.find(function (o) { return o.id === id; });
     if (!op) return;
-    const numFields = ['w', 'h', 'count', 'openTimeSec', 'cyclesPerDay', 'protectionEff', 'hoursOpenPerDay', 'avgVelocity'];
+    const numFields = ['w', 'h', 'count', 'openTimeSec', 'cyclesPerDay', 'standOpenMin', 'protectionEff', 'hoursOpenPerDay', 'avgVelocity'];
     op[field] = numFields.indexOf(field) >= 0 ? parseFloat(value) : value;
     if (field === 'mechanism') renderOpeningsList();
     scheduleAutoCalc();
@@ -3622,7 +3625,7 @@ window.CSHL_UI = (function () {
       return {
         id: idx + 1, refType: o.doorType, kind: 'door',
         w: w, h: h, count: o.count, mechanism: o.mechanism,
-        cyclesPerDay: o.cyclesPerDay, openTimeSec: o.openTimeSec, protectionEff: o.protectionEff,
+        cyclesPerDay: o.cyclesPerDay, openTimeSec: o.openTimeSec, standOpenMin: o.standOpenMin || 0, protectionEff: o.protectionEff,
         hoursOpenPerDay: 24, avgVelocity: 1.2
       };
     });
@@ -3957,7 +3960,7 @@ window.CSHL_UI = (function () {
       respirationOverride: null,
       openings: openingsList.map(function (o) {
         return { kind: o.kind, w: o.w, h: o.h, count: o.count, mechanism: o.mechanism,
-          openTimeSec: o.openTimeSec, cyclesPerDay: o.cyclesPerDay, protectionEff: o.protectionEff,
+          openTimeSec: o.openTimeSec, cyclesPerDay: o.cyclesPerDay, standOpenMin: o.standOpenMin || 0, protectionEff: o.protectionEff,
           hoursOpenPerDay: o.hoursOpenPerDay, avgVelocity: o.avgVelocity, refType: o.refType };
       }),
       n_people: num('n_people'), t_people: num('t_people'),
