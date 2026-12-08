@@ -923,6 +923,8 @@ window.__idbMigrateOnce = window.__idbMigrateOnce || function(oldName, newName){
 //  Nguồn: file Excel gốc 'F04_Cold_Cool_Storage_Heat_Load_Calculators' +
 //  QCVN 02:2022/BXD (Bảng A.3 + A.10, trích xuất trực tiếp từ PDF chính thức)
 // ═══════════════════════════════════════════════════════════════
+// Tỷ lệ bao bì theo loại — NASA-CALC-L01 Calc_KhoLanh D145:E148 (khối lượng bao bì / khối lượng hàng nhập)
+var PACKING_PCT = { none: 0, plastic: 0.025, carton: 0.028, plastic_carton: 0.053 };
 window.ColdStorageHeatLoad = window.ColdStorageHeatLoad || {};
 (function (App) {
   'use strict';
@@ -2055,7 +2057,10 @@ window.ColdStorageHeatLoad = window.ColdStorageHeatLoad || {};
       (respirationApplies ? calc.respirationLoad(input.productName, T_room, db.respiration) : 0);
     const Q_respiration = respPerKg * mass_total_kg / 1e6;
 
-    const massPackingPerDay_kg = (input.packingPctOfMassIn || 0.025) * mass_in_kg;
+    // Tỷ lệ bao bì theo loại (NASA-CALC-L01 Calc_KhoLanh D145:E148): không 0 %,
+    // Plastic 2,5 %, Carton 2,8 %, Plastic-Carton 5,3 % khối lượng hàng nhập.
+    const packingPct = input.packingPctOfMassIn != null ? input.packingPctOfMassIn : 0.025;
+    const massPackingPerDay_kg = packingPct * mass_in_kg;
     const Q_packing_product = input.includePackingProductLoad !== false ?
       calc.computePackingProductLoad({
         massPackingPerDay_kg: massPackingPerDay_kg, cpPacking: input.packingCp || 1.4,
@@ -2119,7 +2124,7 @@ window.ColdStorageHeatLoad = window.ColdStorageHeatLoad || {};
       Q_product: Q_product, Q_above_freeze: cooling.Q_above_freeze, Q_latent: cooling.Q_latent,
       Q_below_freeze: cooling.Q_below_freeze, Q_respiration: Q_respiration, respPerKg: respPerKg,
       respirationApplies: respirationApplies, isLivingProduce: isLivingProduce, T_freeze: T_freeze,
-      Cp_above: Cp_above, Cp_below: Cp_below, Lf: Lf, Q_packing_product: Q_packing_product,
+      Cp_above: Cp_above, Cp_below: Cp_below, Lf: Lf, Q_packing_product: Q_packing_product, packingPct: packingPct, packingType: input.packingType || 'plastic',
       Q_infiltration: Q_infiltration, openingResults: openingResults,
       Q_internal: Q_internal, Q_people: Q_people, Q_forklift: Q_forklift,
       Q_forklift_internal: Q_forklift_internal, Q_forklift_dock: Q_forklift_dock,
@@ -2282,7 +2287,8 @@ window.CSHL_I18N = (function () {
       colItem: 'Hạng mục', colParam: 'Thông số', rowCoolToFreeze: 'Làm lạnh đến T_freeze ({Tf}°C)',
       rowFreezing: 'Đóng băng (nhiệt ẩn)', rowCoolBelowFreeze: 'Làm lạnh dưới điểm đông',
       rowRespiration: 'Nhiệt thở sản phẩm {note}', respNoteApplies: '(rau/quả, dương — có hô hấp)', respNoteNotApplicable: '(không áp dụng)',
-      rowPackingProduct: 'Tải bao bì sản phẩm (Product Load §2.2)', packingProductDetail: '~2.5% khối lượng hàng nhập',
+      rowPackingProduct: 'Tải bao bì sản phẩm (Product Load §2.2)', packingProductDetail: '% khối lượng hàng nhập',
+      packingTypeLabel: 'Loại bao bì (theo NASA-CALC-L01)', packingType_none: 'Không bao bì', packingType_plastic: 'Plastic', packingType_carton: 'Carton', packingType_plastic_carton: 'Plastic-Carton',
       colType: 'Loại', colMethod: 'Phương pháp', colFlowRate: 'Lưu lượng', noOpeningsInResult: 'Chưa có cửa/lỗ thông gió nào',
       rowPeople: 'Người lao động', rowInternalVehicle: 'Xe nâng nội bộ', rowDockVehicle: 'Xe kéo dock',
       rowLighting: 'Chiếu sáng', rowEvapFan: 'Quạt dàn lạnh', rowDefrost: 'Điện trở xả đông',
@@ -2605,7 +2611,8 @@ window.CSHL_I18N = (function () {
       colItem: 'Item', colParam: 'Parameter', rowCoolToFreeze: 'Cooling to freezing point ({Tf}°C)',
       rowFreezing: 'Freezing (latent heat)', rowCoolBelowFreeze: 'Cooling below freezing point',
       rowRespiration: 'Product respiration heat {note}', respNoteApplies: '(fresh produce, above freezing — respiring)', respNoteNotApplicable: '(not applicable)',
-      rowPackingProduct: 'Product packaging load (Product Load §2.2)', packingProductDetail: '~2.5% of inbound mass',
+      rowPackingProduct: 'Product packaging load (Product Load §2.2)', packingProductDetail: '% of inbound mass',
+      packingTypeLabel: 'Packaging type (per NASA-CALC-L01)', packingType_none: 'No packaging', packingType_plastic: 'Plastic', packingType_carton: 'Carton', packingType_plastic_carton: 'Plastic-Carton',
       colType: 'Type', colMethod: 'Method', colFlowRate: 'Flow rate', noOpeningsInResult: 'No doors/vents added',
       rowPeople: 'Personnel', rowInternalVehicle: 'Internal forklift', rowDockVehicle: 'Dock truck',
       rowLighting: 'Lighting', rowEvapFan: 'Evaporator fans', rowDefrost: 'Defrost heater',
@@ -3794,6 +3801,9 @@ window.CSHL_UI = (function () {
       '<div><div class="flabel">' + t('cpBelowLabel') + '</div><input type="number" id="Cp_below" value="" step="0.01" readonly style="background:var(--slate-850);color:var(--slate-400);cursor:not-allowed"></div></div>' +
       '<div class="moisture-note" style="margin-bottom:8px">' + t('productParamsSourceNote') + '</div>' +
       '<div><div class="flabel">' + t('pulldownLabel') + '</div><input type="number" id="pulldown" value="18" step="1" min="1" oninput="CSHL_UI.scheduleAutoCalc()"></div>' +
+      '<div style="margin-top:8px"><div class="flabel">' + t('packingTypeLabel') + '</div><select id="packingType" onchange="CSHL_UI.scheduleAutoCalc()">' +
+        ['none', 'plastic', 'carton', 'plastic_carton'].map(function (k) { return '<option value="' + k + '"' + (k === 'plastic' ? ' selected' : '') + '>' + t('packingType_' + k) + ' — ' + (PACKING_PCT[k] * 100).toFixed(1) + ' %</option>'; }).join('') +
+      '</select></div>' +
       '<div class="info-banner ok" id="respirationNote" style="margin-top:8px;font-size:11px"></div></div>' +
 
       '<div class="panel-section"><div class="section-label"><i data-lucide="boxes"></i>' + t('secStorage') + '</div>' +
@@ -3957,6 +3967,8 @@ window.CSHL_UI = (function () {
       T_freeze: numOr('T_freeze', null), latentHeat: numOr('latentHeat', null),
       Cp_above: numOr('Cp_above', null), Cp_below: numOr('Cp_below', null),
       pulldown: num('pulldown'),
+      packingType: document.getElementById('packingType') ? document.getElementById('packingType').value : 'plastic',
+      packingPctOfMassIn: PACKING_PCT[document.getElementById('packingType') ? document.getElementById('packingType').value : 'plastic'],
       respirationOverride: null,
       openings: openingsList.map(function (o) {
         return { kind: o.kind, w: o.w, h: o.h, count: o.count, mechanism: o.mechanism,
@@ -4050,6 +4062,7 @@ window.CSHL_UI = (function () {
     document.getElementById('T_in').value = saved.T_in;
     document.getElementById('T_final').value = saved.T_final;
     document.getElementById('pulldown').value = saved.pulldown;
+    if (document.getElementById('packingType')) document.getElementById('packingType').value = PACKING_PCT[saved.packingType] != null ? saved.packingType : 'plastic';
 
     document.getElementById('storageCapacityMode').value = saved.storageCapacityMode;
     renderStorageModeFields();
@@ -4237,7 +4250,7 @@ window.CSHL_UI = (function () {
       '<tr><td>' + t('rowFreezing') + '</td><td>Lf=' + r.Lf + ' kJ/kg</td><td>' + convPower(r.Q_latent).v.toFixed(3) + '</td></tr>' +
       '<tr><td>' + t('rowCoolBelowFreeze') + '</td><td>Cp=' + r.Cp_below + '</td><td>' + convPower(r.Q_below_freeze).v.toFixed(3) + '</td></tr>' +
       '<tr><td>' + tf('rowRespiration', { note: respNote }) + '</td><td>' + r.respPerKg.toFixed(2) + ' mW/kg</td><td>' + convPower(r.Q_respiration).v.toFixed(3) + '</td></tr>' +
-      '<tr><td>' + t('rowPackingProduct') + '</td><td>' + t('packingProductDetail') + '</td><td>' + convPower(r.Q_packing_product).v.toFixed(3) + '</td></tr>' +
+      '<tr><td>' + t('rowPackingProduct') + '</td><td>' + t('packingType_' + (r.packingType || 'plastic')) + ' ' + ((r.packingPct != null ? r.packingPct : 0.025) * 100).toFixed(1) + ' ' + t('packingProductDetail') + '</td><td>' + convPower(r.Q_packing_product).v.toFixed(3) + '</td></tr>' +
       '</tbody></table></div></div>' +
 
       '<div class="result-section"><div class="result-section-header"><div class="result-section-title"><span class="dot dot-infil"></span>' + t('sec3Title') + '</div><div class="result-section-total">' + convPower(r.Q_infiltration).v.toFixed(3) + ' ' + totalConv.u + '</div></div>' +
