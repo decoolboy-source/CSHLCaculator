@@ -26,7 +26,7 @@ Công cụ **tính toán** tải nhiệt kho lạnh cho kỹ sư nhiệt lạnh 
 - FAO/IIR — tỷ lệ thể tích net/gross
 - QCVN 02:2022/BXD — dữ liệu khí hậu 63 tỉnh thành, Bộ Xây dựng Việt Nam
 
-Chi tiết đầy đủ xem trong tab **Thông tin** của app.
+Chi tiết đầy đủ xem ở menu ⋯ → **Giới thiệu** trong app. Tab chính: Tính toán · Dự án · Cơ sở dữ liệu · Báo cáo (điện thoại: thanh tab dưới).
 
 ## Chạy thử tại chỗ (không cần deploy)
 

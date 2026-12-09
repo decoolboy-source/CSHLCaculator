@@ -173,34 +173,30 @@ header.topnav h1 { font-size: 14.5px; font-weight: 600; white-space: nowrap; col
 }
 .eq-scroll-hint{display:none}
 
-/* ══════════ Drawer pattern cho sidebar điều hướng (mobile) ══════════ */
-.hamburger-cshl{display:none;width:38px;height:38px;align-items:center;justify-content:center;background:var(--slate-800);border:1px solid var(--slate-700);border-radius:var(--radius-sm);color:var(--slate-100);font-size:16px;cursor:pointer;flex-shrink:0;margin-right:var(--sp-1);transition:background .15s}
-.hamburger-cshl:active{background:var(--slate-700)}
-.cshl-overlay{display:none}
+/* ══════════ Điện thoại: tab chuyển xuống thanh dưới cố định (CHUAN_UI_UX 2.4) ══════════ */
 @media (max-width: 900px){
   input[type="number"], input[type="text"], input[type="password"], select, textarea,
   .eq-table select, .eq-table input {
     font-size: 16px !important;
   }
-  .hamburger-cshl{display:flex}
   header.topnav{padding:var(--sp-2) var(--sp-3);align-items:center}
-  .topnav h1{font-size:13px}
+  .topnav h1{font-size:15px}
   .header-brand{flex:1;min-width:0}
   .version-tag{display:none}
-  .header-icon-btn{width:32px;height:32px}
-  .header-icon-btn svg{width:14px;height:14px}
   .header-right{gap:6px}
+  .app-body{display:block}
+  .app-main{padding-bottom:calc(68px + env(safe-area-inset-bottom, 0px))}
   .app-sidebar{
-    position:fixed;left:0;top:0;bottom:0;z-index:95;width:78vw;max-width:300px;
-    transform:translateX(-100%);transition:transform .25s cubic-bezier(.25,.8,.25,1);box-shadow:var(--shadow-lg);
-    padding-top:calc(var(--sp-3) + env(safe-area-inset-top, 0px));
-    padding-bottom:env(safe-area-inset-bottom, 0px);
-    padding-left:calc(var(--sp-2) + env(safe-area-inset-left, 0px));
-    height:100vh;
+    position:fixed;left:0;right:0;bottom:0;top:auto;z-index:95;width:auto;height:auto;
+    flex-direction:row;gap:2px;overflow:visible;
+    padding:4px calc(4px + env(safe-area-inset-right, 0px)) calc(4px + env(safe-area-inset-bottom, 0px)) calc(4px + env(safe-area-inset-left, 0px));
+    border-right:0;border-top:1px solid var(--slate-800);
   }
-  .app-sidebar.open{transform:translateX(0)}
-  .tab-btn{padding:13px 14px;font-size:14px}
-  .cshl-overlay.show{display:block;position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.6);backdrop-filter:blur(2px)}
+  .tab-btn{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:3px;padding:6px 2px;min-height:54px;
+    font-size:13px;text-align:center;border-left:0;border-top:2.5px solid transparent;border-radius:10px;white-space:nowrap}
+  .tab-btn span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .tab-btn.active{border-left-color:transparent;border-top-color:var(--cyan)}
+  .tab-btn svg{width:22px;height:22px}
   .app-grid{grid-template-columns:1fr}
 }
 
@@ -547,15 +543,12 @@ body { background-image: none !important; }
 <body>
 
 <header class="topnav">
-  <button class="hamburger-cshl" id="cshlHamburger" onclick="CSHL_UI.toggleSidebar()" title="Mở menu">☰</button>
-  <div class="header-brand" onclick="CSHL_UI.switchTab('calc')" title="Về trang Tính toán">
+  <div class="header-brand">
     <div class="logo-badge"><i data-lucide="warehouse"></i></div>
     <h1 data-i18n="appTitle">Tải lạnh kho lạnh</h1>
   </div>
   <div class="header-right">
     <button class="header-icon-btn" onclick="event.stopPropagation();CSHL_Projects.saveCurrentRoomToProject()" title="Lưu vào dự án" data-i18n-title="saveRoomToProjectBtn"><i data-lucide="save"></i></button>
-    <button class="header-icon-btn" onclick="event.stopPropagation();CSHL_UI.switchTab('ai')" title="Hỗ trợ nhanh" data-i18n-title="askAI"><i data-lucide="life-buoy"></i></button>
-    <button class="header-icon-btn" onclick="event.stopPropagation();CSHL_UI.switchTab('report')" title="Xuất báo cáo" data-i18n-title="exportReport"><i data-lucide="file-down"></i></button>
     <div class="version-tag">Ver 900611.26010</div>
     <button class="header-icon-btn" type="button" popovertarget="uiMenu" title="Menu" aria-label="Menu"><i data-lucide="ellipsis-vertical"></i></button>
   </div>
@@ -565,23 +558,23 @@ body { background-image: none !important; }
     <button type="button" class="ui-menu-item" data-theme-set="light"><i data-lucide="sun"></i><span data-ui-t="themeLight">Sáng</span><i data-lucide="check" class="ui-menu-check"></i></button>
     <button type="button" class="ui-menu-item" data-theme-set="dark"><i data-lucide="moon"></i><span data-ui-t="themeDark">Tối</span><i data-lucide="check" class="ui-menu-check"></i></button>
     <div class="ui-menu-sep"></div>
+    <button type="button" class="ui-menu-item" data-menu-tab="settings"><i data-lucide="settings"></i><span data-i18n="tabSettings">Cài đặt</span></button>
+    <button type="button" class="ui-menu-item" data-menu-tab="ai"><i data-lucide="life-buoy"></i><span data-i18n="tabAI">Hỗ trợ nhanh</span></button>
+    <button type="button" class="ui-menu-item" data-menu-tab="about"><i data-lucide="info"></i><span data-i18n="tabAbout">Giới thiệu</span></button>
+    <div class="ui-menu-sep"></div>
     <button type="button" class="ui-menu-item" data-ui-install hidden><i data-lucide="download"></i><span data-ui-t="install">Cài đặt app</span></button>
     <a class="ui-menu-item" href="/cong-cu/"><i data-lucide="external-link"></i><span data-ui-t="menuTools">Các công cụ khác</span></a>
   </div>
 </header>
 
 <div class="app-body">
-<nav class="app-sidebar" id="appSidebar">
+<nav class="app-sidebar" id="appSidebar" aria-label="Điều hướng">
   <button class="tab-btn" data-tab="calc" onclick="CSHL_UI.switchTab('calc')"><i data-lucide="calculator"></i><span data-i18n="tabCalc">Tính toán</span></button>
   <button class="tab-btn active" data-tab="projects" onclick="CSHL_UI.switchTab('projects')"><i data-lucide="folder-kanban"></i><span data-i18n="tabProjects">Dự án</span></button>
-  <button class="tab-btn" data-tab="admin" onclick="CSHL_UI.switchTab('admin')"><i data-lucide="database"></i><span data-i18n="tabAdmin">Database</span></button>
-  <button class="tab-btn" data-tab="settings" onclick="CSHL_UI.switchTab('settings')"><i data-lucide="settings"></i><span data-i18n="tabSettings">Cài đặt</span></button>
-  <button class="tab-btn" data-tab="ai" onclick="CSHL_UI.switchTab('ai')"><i data-lucide="life-buoy"></i><span data-i18n="tabAI">Hỗ trợ nhanh</span></button>
-  <button class="tab-btn" data-tab="report" onclick="CSHL_UI.switchTab('report')"><i data-lucide="file-down"></i><span data-i18n="tabReport">Báo cáo</span></button>
-  <button class="tab-btn" data-tab="about" onclick="CSHL_UI.switchTab('about')"><i data-lucide="info"></i><span data-i18n="tabAbout">Thông tin</span></button>
+  <button class="tab-btn" data-tab="admin" onclick="CSHL_UI.switchTab('admin')"><i data-lucide="database"></i><span data-i18n="tabAdmin">Cơ sở dữ liệu</span></button>
+  <button class="tab-btn" data-tab="report" onclick="CSHL_UI.switchTab('report')"><i data-lucide="clipboard-list"></i><span data-i18n="tabReport">Báo cáo</span></button>
 </nav>
 
-<div class="cshl-overlay" id="cshlOverlay" onclick="CSHL_UI.toggleSidebar()"></div>
 
 <main class="app-main">
 <div class="tab-page" id="page-calc">
@@ -2228,8 +2221,8 @@ window.CSHL_I18N = (function () {
   let currentLang = 'vi';
 
   const STR_VI = {
-      appTitle: 'Tải lạnh kho lạnh', tabCalc: 'Tính toán', tabProjects: 'Dự án', tabAdmin: 'Database',
-      tabSettings: 'Cài đặt', tabAI: 'Hỗ trợ nhanh', tabReport: 'Báo cáo', tabAbout: 'Thông tin',
+      appTitle: 'Tải lạnh kho lạnh', tabCalc: 'Tính toán', tabProjects: 'Dự án', tabAdmin: 'Cơ sở dữ liệu',
+      tabSettings: 'Cài đặt', tabAI: 'Hỗ trợ nhanh', tabReport: 'Báo cáo', tabAbout: 'Giới thiệu',
 
       secProject: 'Thông tin dự án', roomNameLabel: 'Tên kho/phòng',
       secWarehouseType: 'Loại kho (áp dụng preset gợi ý)',
@@ -2552,7 +2545,7 @@ window.CSHL_I18N = (function () {
       aboutVersionText: 'Ver 900611.26010. Ứng dụng chạy hoàn toàn offline trên thiết bị — không thu thập, không truyền dữ liệu ra ngoài. Bản cập nhật mới (nếu có) sẽ được phát hành qua App Store / Google Play như một app bình thường.'
   };
   const STR_EN = {
-      appTitle: 'Cold Storage Heat Load Calculator', tabCalc: 'Calculation', tabProjects: 'Projects', tabAdmin: 'Database',
+      appTitle: 'Cold storage heat load', tabCalc: 'Calculation', tabProjects: 'Projects', tabAdmin: 'Database',
       tabSettings: 'Settings', tabAI: 'Quick Help', tabReport: 'Report', tabAbout: 'About',
 
       secProject: 'Project Information', roomNameLabel: 'Room/chamber name',
@@ -2913,8 +2906,8 @@ window.CSHL_I18N = (function () {
     applyStaticLabels();
     if (window.CSHL_UI && typeof window.CSHL_UI.renderInputPanel === 'function') window.CSHL_UI.renderInputPanel();
     if (window.CSHL_UI && window.CSHL_UI.lastResult) window.CSHL_UI.renderResults(window.CSHL_UI.lastResult, window.CSHL_UI.lastInput);
-    const activeTab = document.querySelector('.tab-btn.active');
-    const tabKey = activeTab ? activeTab.dataset.tab : null;
+    const activePage = document.querySelector('.tab-page.active');
+    const tabKey = activePage ? activePage.id.replace('page-', '') : null;
     if (tabKey === 'admin' && window.CSHL_Admin) window.CSHL_Admin.render();
     if (tabKey === 'projects' && window.CSHL_Projects) window.CSHL_Projects.render();
     if (tabKey === 'report' && window.CSHL_Report) window.CSHL_Report.render();
@@ -3040,7 +3033,6 @@ window.CSHL_UI = (function () {
     if (tab === 'about') CSHL_About.render();
     if (tab === 'projects') CSHL_Projects.render();
     if (tab === 'ai') { CSHL_AI.renderWelcomeAndChips(); }
-    if (window.innerWidth <= 900) toggleSidebar(false);
     window.scrollTo(0, 0);
     if (window.lucide) lucide.createIcons();
   }
@@ -3048,6 +3040,15 @@ window.CSHL_UI = (function () {
   // ── Đóng/mở sidebar điều hướng (drawer trên mobile) — trước đây hàm này điều
   // khiển bảng nhập liệu (#inputPanel); giờ #inputPanel hiển thị tĩnh trong nội
   // dung chính, nên hàm này chuyển sang điều khiển #appSidebar (menu các tab). ──
+  // Mục trong menu ⋯ (Cài đặt, Hỗ trợ nhanh, Giới thiệu) mở trang như tab rồi đóng menu
+  document.addEventListener('click', function (e) {
+    const it = e.target.closest && e.target.closest('[data-menu-tab]');
+    if (!it) return;
+    const m = document.getElementById('uiMenu');
+    if (m && m.hidePopover) { try { m.hidePopover(); } catch (er) {} }
+    switchTab(it.getAttribute('data-menu-tab'));
+  });
+
   function toggleSidebar(force) {
     const sb = document.getElementById('appSidebar');
     const ov = document.getElementById('cshlOverlay');
