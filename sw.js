@@ -5,7 +5,7 @@
 const CACHE_PREFIX = 'CSHLCaculator-';
 // Tiền tố cũ của chính app này (trước khi đổi sang tên repo): vẫn dọn để không để lại cache rác.
 const LEGACY_CACHE_PREFIX = 'cshl-pwa-';
-const CACHE_NAME = CACHE_PREFIX + 'v5';
+const CACHE_NAME = CACHE_PREFIX + 'v6';
 const APP_SHELL = [
   './',
   './index.html',
@@ -17,7 +17,15 @@ const APP_SHELL = [
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon-180.png',
   './icons/favicon-32.png',
-  './icons/favicon-16.png'
+  './icons/favicon-16.png',
+  './assets/nasa-ui/fonts.css',
+  './assets/nasa-ui/nasa-ui.js',
+  './assets/nasa-ui/fonts/bvp-vi-400.woff2',
+  './assets/nasa-ui/fonts/bvp-vi-600.woff2',
+  './assets/nasa-ui/fonts/bvp-vi-700.woff2',
+  './assets/nasa-ui/fonts/bvp-latin-400.woff2',
+  './assets/nasa-ui/fonts/bvp-latin-600.woff2',
+  './assets/nasa-ui/fonts/bvp-latin-700.woff2'
 ];
 
 self.addEventListener('install', function (event) {

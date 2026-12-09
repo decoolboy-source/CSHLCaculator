@@ -53,6 +53,12 @@ Sau khi có link GitHub Pages, mở bằng Chrome (Android) hoặc Safari (iOS) 
 
 ## Lịch sử phiên bản
 
+### 2026-12-09 — bản cache `CSHLCaculator-v6`
+
+- Giao diện theo chuẩn chung nasa-ui v2: sáng/tối theo hệ điều hành hoặc chọn trong menu ⋯ (khóa `nasa-ui:theme` dùng chung các công cụ), một màu chủ đạo xanh NASA, ô icon app màu nhóm Tính toán.
+- Font Be Vietnam Pro tự host trong `assets/nasa-ui/` (bỏ Google Fonts, chạy offline hoàn toàn), chữ nhỏ nhất 13px, bỏ chữ IN HOA.
+- Không đổi cách tính.
+
 ### 2026-11-15 — bản cache `CSHLCaculator-v2`
 
 Chuẩn hóa để chạy chung origin `decoolboy-source.github.io` với các PWA khác:
