@@ -1,6 +1,6 @@
 {
-  "name": "Cold Storage Heat Load Calculator",
-  "short_name": "CSHL Calc",
+  "name": "Tải lạnh kho lạnh",
+  "short_name": "Tải lạnh kho",
   "description": "Công cụ tính toán tải nhiệt kho lạnh theo ASHRAE / TCVN / QCVN, chạy hoàn toàn offline trên thiết bị.",
   "id": "./index.html",
   "start_url": "./",
