@@ -5,7 +5,7 @@
 const CACHE_PREFIX = 'CSHLCaculator-';
 // Tiền tố cũ của chính app này (trước khi đổi sang tên repo): vẫn dọn để không để lại cache rác.
 const LEGACY_CACHE_PREFIX = 'cshl-pwa-';
-const CACHE_NAME = CACHE_PREFIX + 'v10';
+const CACHE_NAME = CACHE_PREFIX + 'v11';
 const APP_SHELL = [
   './',
   './index.html',
