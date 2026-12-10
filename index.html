@@ -185,18 +185,21 @@ header.topnav h1 { font-size: 14.5px; font-weight: 600; white-space: nowrap; col
   .version-tag{display:none}
   .header-right{gap:6px}
   .app-body{display:block}
-  .app-main{padding-bottom:calc(68px + env(safe-area-inset-bottom, 0px))}
+  .app-main{padding-bottom:calc(72px + env(safe-area-inset-bottom, 0px))}
   .app-sidebar{
     position:fixed;left:0;right:0;bottom:0;top:auto;z-index:95;width:auto;height:auto;
     flex-direction:row;gap:2px;overflow:visible;
-    padding:4px calc(4px + env(safe-area-inset-right, 0px)) calc(4px + env(safe-area-inset-bottom, 0px)) calc(4px + env(safe-area-inset-left, 0px));
+    /* Thanh dưới chuẩn chung (giống .ui-bottombar của nasa-ui.css): viên icon 56×30, chữ 13px một dòng */
+    padding:6px calc(8px + env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) calc(8px + env(safe-area-inset-left, 0px));
     border-right:0;border-top:1px solid var(--slate-800);
   }
-  .tab-btn{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:3px;padding:6px 2px;min-height:54px;
-    font-size:13px;text-align:center;border-left:0;border-top:2.5px solid transparent;border-radius:10px;white-space:nowrap}
+  .tab-btn{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:3px;padding:0 2px;min-height:52px;
+    font-size:13px;font-weight:600;line-height:1.2;text-align:center;border:0;border-radius:0;background:none;white-space:nowrap}
   .tab-btn span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
-  .tab-btn.active{border-left-color:transparent;border-top-color:var(--cyan)}
-  .tab-btn svg{width:22px;height:22px}
+  .tab-btn:hover{background:none}
+  .tab-btn.active{color:var(--slate-100);background:none;border:0}
+  .tab-btn svg{box-sizing:content-box;width:21px;height:21px;padding:4.5px 17.5px;border-radius:999px;transition:background .15s}
+  .tab-btn.active svg{background:var(--cyan-dim);color:var(--cyan)}
   .app-grid{grid-template-columns:1fr}
 }
 
@@ -468,7 +471,7 @@ table.db-table td.num { text-align: right; font-family: var(--font-mono); color:
 
 .settings-wrap { max-width: 720px; margin: 0 auto; padding: var(--sp-8) var(--sp-5); }
 .settings-card { background: var(--slate-900); border: 1px solid var(--slate-800); border-radius: var(--radius); padding: var(--sp-5); margin-bottom: var(--sp-4); box-shadow: var(--shadow-sm); }
-.settings-card h3 { font-size: 13px; margin-bottom: var(--sp-4); color: var(--cyan); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .06em; font-weight: 700; }
+.settings-card h3 { font-size: 16px; margin-bottom: var(--sp-4); color: var(--slate-100); font-family: var(--font-sans); font-weight: 600; }
 .unit-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--slate-800); gap: var(--sp-3); flex-wrap: wrap; }
 .unit-row:last-child { border-bottom: none; }
 .unit-row label { font-size: 13px; color: var(--slate-400); font-weight: 500; }
@@ -569,8 +572,8 @@ body { background-image: none !important; }
 
 <div class="app-body">
 <nav class="app-sidebar" id="appSidebar" aria-label="Điều hướng">
-  <button class="tab-btn" data-tab="calc" onclick="CSHL_UI.switchTab('calc')"><i data-lucide="calculator"></i><span data-i18n="tabCalc">Tính toán</span></button>
   <button class="tab-btn active" data-tab="projects" onclick="CSHL_UI.switchTab('projects')"><i data-lucide="folder-kanban"></i><span data-i18n="tabProjects">Dự án</span></button>
+  <button class="tab-btn" data-tab="calc" onclick="CSHL_UI.switchTab('calc')"><i data-lucide="calculator"></i><span data-i18n="tabCalc">Tính toán</span></button>
   <button class="tab-btn" data-tab="admin" onclick="CSHL_UI.switchTab('admin')"><i data-lucide="database"></i><span data-i18n="tabAdmin">Cơ sở dữ liệu</span></button>
   <button class="tab-btn" data-tab="report" onclick="CSHL_UI.switchTab('report')"><i data-lucide="clipboard-list"></i><span data-i18n="tabReport">Báo cáo</span></button>
 </nav>
@@ -5628,7 +5631,7 @@ window.CSHL_Report = (function () {
   // ── Mở/chia sẻ báo cáo HTML (dùng để "in ra PDF") ──
   // Native (đã đóng gói + có @capacitor/filesystem + @capacitor/share): chia sẻ file .html
   // qua Share Sheet của hệ điều hành (người dùng có thể chọn "In" hoặc "Lưu vào Files/Drive").
-  // Web: giữ nguyên hành vi cũ — mở cửa sổ mới và gọi print() trực tiếp.
+  // Web: lớp phủ xem báo cáo của nasa-ui.js (máy tính tự mở hộp thoại in).
   async function openOrShareHtmlReport(html, filename) {
     if (window.CSHL_Native && window.CSHL_Native.isNative()) {
       const blob = new Blob([html], { type: 'text/html' });
@@ -5638,10 +5641,9 @@ window.CSHL_Report = (function () {
       }
       return;
     }
-    const win = window.open('', '_blank');
-    win.document.write(html);
-    win.document.close();
-    setTimeout(function () { win.print(); }, 300);
+    // Web: hiện báo cáo trong lớp phủ ngay trong app (nút Quay lại + In / Lưu PDF),
+    // không mở tab mới — trên trình duyệt điện thoại tab mới không quay lại app được.
+    NasaUI.showReport(html);
   }
 
   async function exportPDF() {
