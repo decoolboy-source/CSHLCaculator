@@ -470,6 +470,12 @@ table.db-table td.num { text-align: right; font-family: var(--font-mono); color:
 .field-grid-modal label { font-size: 13px; color: var(--slate-500); display: block; margin-bottom: 4px; font-weight: 500; }
 
 .settings-wrap { max-width: 720px; margin: 0 auto; padding: var(--sp-8) var(--sp-5); }
+/* Tab Dự án: trên PC dùng hết bề ngang, 2 cột thẻ */
+@media (min-width: 1024px) {
+  .settings-wrap.projects-wrap { max-width: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); align-items: start; }
+  .projects-wrap > .settings-card { margin: 0; }
+}
+@media (min-width: 1600px) { .settings-wrap.projects-wrap { max-width: 1600px; } }
 .settings-card { background: var(--slate-900); border: 1px solid var(--slate-800); border-radius: var(--radius); padding: var(--sp-5); margin-bottom: var(--sp-4); box-shadow: var(--shadow-sm); }
 .settings-card h3 { font-size: 16px; margin-bottom: var(--sp-4); color: var(--slate-100); font-family: var(--font-sans); font-weight: 600; }
 .unit-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--slate-800); gap: var(--sp-3); flex-wrap: wrap; }
@@ -595,7 +601,7 @@ body { background-image: none !important; }
 </div>
 
 <div class="tab-page active" id="page-projects">
-  <div class="settings-wrap">
+  <div class="settings-wrap projects-wrap">
     <div class="settings-card">
       <h3 data-i18n="projCurrentTitle">Dự án hiện tại</h3>
       <div id="currentProjectInfo"></div>
