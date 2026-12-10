@@ -22,7 +22,7 @@ Sau đó bật Pages giống bước 4 ở Cách 1.
 ## Sau khi có link
 - Mở link trên **điện thoại** (Chrome/Safari) → sẽ thấy nút "Thêm vào màn hình chính" / "Cài đặt ứng dụng" — đây là bước cài PWA để dùng như app thật, có icon riêng, chạy offline.
 - Nếu sửa `index.html` sau này: chỉ cần upload lại đè lên file cũ (hoặc `git push` lại) — GitHub Pages tự cập nhật trong ~1 phút.
-- Nếu người dùng đã cài PWA trước đó mà không thấy bản mới: có thể do Service Worker cache — mở Cài đặt trình duyệt → xoá dữ liệu trang → mở lại link.
+- Nếu người dùng đã cài PWA trước đó mà không thấy bản mới: có thể do Service Worker cache — mở Cài đặt trình duyệt → xóa dữ liệu trang → mở lại link.
 
 ## Lưu ý
 - Repo phải **Public** thì GitHub Pages miễn phí mới hoạt động (repo Private cần gói GitHub Pro trở lên).

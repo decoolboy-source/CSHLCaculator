@@ -1805,7 +1805,7 @@ window.ColdStorageHeatLoad = window.ColdStorageHeatLoad || {};
 
   // Tổng sức chứa pallet tự động nội suy = số dãy kệ × số vị trí/dãy/tầng × số tầng.
   // Giả định: W là chiều cắt ngang qua lối đi, L là chiều dọc theo dãy kệ — đảo ngược lại
-  // nếu bố trí thực tế của bạn ngược trục. cfg (tuỳ chọn): hằng số bố trí lấy từ Database
+  // nếu bố trí thực tế của bạn ngược trục. cfg (tùy chọn): hằng số bố trí lấy từ Database
   // (tab Database → "Cấu hình bố trí kệ") — nếu không truyền, dùng mặc định RACK_LAYOUT.
   function computeAutoPalletCapacity(L, W, H, cfg) {
     const rows = computeRackRowsAcrossWidth(W, cfg);
@@ -2244,7 +2244,7 @@ window.CSHL_I18N = (function () {
 
       secProject: 'Thông tin dự án', roomNameLabel: 'Tên kho/phòng',
       secWarehouseType: 'Loại kho (áp dụng preset gợi ý)',
-      warehouseTypeLabel: 'Chọn loại kho', warehouseTypeCustom: 'Tuỳ chỉnh (không áp dụng preset)',
+      warehouseTypeLabel: 'Chọn loại kho', warehouseTypeCustom: 'Tùy chỉnh (không áp dụng preset)',
       warehouseTypeBulk: 'Kho thấp / Chất tay (Bulk Stacking)', warehouseTypeRack: 'Kho cao / Kệ Pallet (Pallet Racking)',
       warehouseTypeAsrs: 'Kho ASRS / Tự động (Robotic)', warehouseTypeCorridor: 'Hành lang lạnh / Khu xuất hàng',
       warehouseTypeChooseHint: 'Hãy lựa chọn và nhập thông số tính toán.',
@@ -2339,7 +2339,7 @@ window.CSHL_I18N = (function () {
       tevapRequiredHint: 'Tevap thiết kế của kho/phòng này (thường thấp hơn T_room từ 5–8°C)',
       evapCoilVolumeLabel: 'Thể tích coil dàn lạnh (tổng)',
       evapCoilVolumePlaceholder: 'Từ datasheet NSX',
-      evapCoilVolumeHint: '★ Bắt buộc — dùng tính lượng gas NH3 nạp hệ thống',
+      evapCoilVolumeHint: '★ Bắt buộc — dùng tính lượng NH3 nạp hệ thống',
       equipElecPowerLabel: 'Tổng công suất điện (quạt + heater xả băng)',
       equipElecPowerPlaceholder: 'kW',
       equipElecPowerHint: 'Dùng tính OPEX vận hành + CAPEX tủ điện ở trạm BOQ',
@@ -2483,7 +2483,7 @@ window.CSHL_I18N = (function () {
       fieldClimateEditNote: 'Sửa số liệu này sẽ KHÔNG còn khớp với QCVN 02:2022/BXD gốc — chỉ sửa khi có số liệu khí tượng địa phương xác thực hơn.',
       fieldPackingMaterialLabel: 'Vật liệu', fieldPctMassLabel: '% mass/pallet', fieldCpLabel: 'Cp (kJ/kg·K)', fieldMassPerPalletLabel: 'kg/pallet',
 
-      aiWelcomeMsg: 'Xin chào! Đây là tra cứu offline theo từ khoá cố định (KHÔNG phải AI/chatbot hội thoại) — trả lời một số câu hỏi kỹ thuật cơ bản xoay quanh bảng tính (U-value, tải sản phẩm, tải xâm nhập, mật độ tải, hệ số an toàn...), không cần API key, không kết nối ra ngoài. Hãy tính toán trước ở tab "Tính toán" để có ngữ cảnh tốt hơn.',
+      aiWelcomeMsg: 'Xin chào! Đây là tra cứu offline theo từ khóa cố định (KHÔNG phải AI/chatbot hội thoại) — trả lời một số câu hỏi kỹ thuật cơ bản xoay quanh bảng tính (U-value, tải sản phẩm, tải xâm nhập, mật độ tải, hệ số an toàn...), không cần API key, không kết nối ra ngoài. Hãy tính toán trước ở tab "Tính toán" để có ngữ cảnh tốt hơn.',
       aiOfflineFallback: 'Tôi chỉ trả lời được các câu hỏi cơ bản offline xoay quanh bảng tính (U-value, tải sản phẩm, tải xâm nhập, mật độ tải, an toàn, coil, Tevap, chọn thiết bị). Với câu hỏi phức tạp hơn hoặc đánh giá tổng thể nhiều trạm, hãy dùng AI ở Hub tổng (sắp có).',
       aiChip1: 'Giải thích kết quả', aiChip2: 'Gợi ý cách nhiệt', aiChip3: 'Phân tích tải lớn nhất',
       aiCertifyBtn: '🛡 Rà soát tự động (8 tiêu chí)', aiCertifyRequestLabel: 'Yêu cầu rà soát & chứng thực kết quả tính toán',
@@ -2516,7 +2516,7 @@ window.CSHL_I18N = (function () {
       reportSubtotal: 'Tổng (trước an toàn)', reportSafetyFactor: 'Hệ số an toàn', reportRequiredCapacity: 'CÔNG SUẤT YÊU CẦU',
       reportSec4: '6. Chẩn đoán kiểm tra', reportDiagResult: 'Kết quả', reportPass: '✓ Đạt', reportFail: '✗ Lỗi', reportWarn: '⚠ Cảnh báo',
       reportRegion: 'Khu vực khí hậu (tỉnh/thành)', reportRegionManual: 'Nhập thủ công (không theo tỉnh/thành)',
-      reportWarehouseType: 'Loại kho', reportWarehouseTypeCustom: 'Tuỳ chỉnh (không dùng preset)',
+      reportWarehouseType: 'Loại kho', reportWarehouseTypeCustom: 'Tùy chỉnh (không dùng preset)',
       reportSecStandards: '7. Tiêu chuẩn & nguồn dữ liệu áp dụng',
       reportStdListTitle: 'Tiêu chuẩn ngành (trích dẫn được về mặt pháp lý/kỹ thuật)',
       reportStdList: 'ASHRAE Refrigeration Handbook (2018/2022) Ch.23-24 — tải truyền nhiệt/sản phẩm/xâm nhập;;Gosney & Olama (1975), Inst. of Refrigeration Vol.72 — tải xâm nhập qua cửa (air exchange), cũng dùng cho ước tính stack-effect;;Minnesota TRM/ASHRAE — hệ số Df: 0.8 nếu |ΔT|>11°C, 1.1 nếu ≤11°C;;FAO/IIR — tỷ lệ thể tích net/gross;;QCVN 02:2022/BXD — Bảng A.3+A.10, 63 tỉnh thành, Bộ Xây dựng VN',
@@ -2556,7 +2556,7 @@ window.CSHL_I18N = (function () {
       aboutWarehouseText: 'Tab Tính toán có mục <strong>"Loại kho"</strong> với 4 preset: Kho thấp/chất tay (Bulk Stacking), Kho cao/kệ Pallet (Pallet Racking), Kho ASRS/tự động, và Hành lang lạnh/khu xuất hàng — mỗi preset tự điền chiều cao, diện tích sàn gợi ý, số dàn lạnh/quạt, số người, loại xe nâng, cấu hình cửa, và mật độ chiếu sáng (W/m²) điển hình cho loại kho đó. <strong>Đây là giá trị THAM KHẢO dựa trên kinh nghiệm ngành phổ biến/kinh nghiệm thực tế người dùng cung cấp, không phải hằng số ASHRAE/TCVN bắt buộc</strong> — luôn kiểm tra và điều chỉnh theo thực tế dự án sau khi áp dụng. Riêng kho ASRS (thường rất cao), preset có kèm 1 mục ước tính tải rò rỉ do chênh áp cột khí (stack effect) qua vỏ bao che, tính bằng chính công thức Gosney-Olama nhưng áp dụng ở chiều cao toàn kho thay vì chiều cao 1 cửa. Với Kho cao và Kho ASRS ở hình chữ nhật, sức chứa pallet được <strong>nội suy tự động</strong> theo đúng bố trí kệ đôi thực tế (module 1000×2390mm/2 pallet, lối đi 3600mm, khe lưng kệ 125mm, số tầng suy ra từ chiều cao với beam đáy 250mm/tầng cách nhau 1800mm/đỉnh cách trần 2300mm) — thay vì ước lượng theo mật độ diện tích chung chung.',
       aboutGuideTitle: 'Hướng dẫn sử dụng nhanh',
       aboutGuide1: 'Vào tab <strong>Dự án</strong> để tạo/chọn dự án và điền thông tin khách hàng.',
-      aboutGuide2: 'Vào tab <strong>Tính toán</strong>: điền thông tin dự án, chọn Loại kho (tuỳ chọn, để áp preset cửa), chọn tỉnh/thành để tự điền khí hậu, nhập kích thước kho, chọn sản phẩm và vật liệu cách nhiệt từ Database.',
+      aboutGuide2: 'Vào tab <strong>Tính toán</strong>: điền thông tin dự án, chọn Loại kho (tùy chọn, để áp preset cửa), chọn tỉnh/thành để tự điền khí hậu, nhập kích thước kho, chọn sản phẩm và vật liệu cách nhiệt từ Database.',
       aboutGuide3: 'Kết quả cập nhật real-time — không cần bấm nút sau khi đã tính lần đầu.',
       aboutGuide4: 'Kiểm tra mộc <strong>PASS/KHÔNG ĐẠT</strong> ở đầu kết quả trước khi xuất báo cáo.',
       aboutGuide5: 'Vào tab <strong>Báo cáo</strong> để xuất PDF hoặc Excel.',
@@ -3125,7 +3125,7 @@ window.CSHL_UI = (function () {
     document.getElementById('dd_' + id).classList.add('open');
   }
   function comboOpen(id) { comboFilter(id); }
-  // ── Đổi bộ lọc nhóm sản phẩm: xoá ô tìm theo tên đang gõ dở, lọc lại theo nhóm mới chọn ──
+  // ── Đổi bộ lọc nhóm sản phẩm: xóa ô tìm theo tên đang gõ dở, lọc lại theo nhóm mới chọn ──
   function onProductGroupChange() {
     const input = document.getElementById('productCombo');
     if (input) input.value = '';
@@ -3770,10 +3770,10 @@ window.CSHL_UI = (function () {
   // Header luôn là phần tử ĐẦU TIÊN trong mỗi section (section-label hoặc result-section-header);
   // hàm này gom mọi phần còn lại vào 1 wrapper "-body" rồi gắn sự kiện click vào header để toggle.
   // Mặc định mọi section GẤP GỌN khi khởi tạo — bấm vào tiêu đề để mở ra.
-  // stateStore (tuỳ chọn): object lưu trạng thái mở/đóng theo text tiêu đề, dùng cho results-panel
+  // stateStore (tùy chọn): object lưu trạng thái mở/đóng theo text tiêu đề, dùng cho results-panel
   // vì panel này bị render lại toàn bộ (innerHTML) mỗi lần auto-calc — nếu không lưu state riêng,
   // section đang mở xem sẽ tự đóng lại mỗi 350ms khi người dùng gõ tiếp.
-  // defaultExpandedIndexes (tuỳ chọn, chỉ áp dụng khi KHÔNG có stateStore): mảng chỉ số section
+  // defaultExpandedIndexes (tùy chọn, chỉ áp dụng khi KHÔNG có stateStore): mảng chỉ số section
   // (0-based, theo thứ tự xuất hiện) sẽ mở sẵn thay vì gấp gọn — dùng cho input-panel để mở sẵn
   // đúng 2 mục là điểm bắt đầu thực sự của luồng làm việc (Thông tin dự án, Loại kho), tránh
   // người dùng mới mở app lên thấy toàn bộ gấp gọn không biết bắt đầu từ đâu. ──
@@ -5199,7 +5199,7 @@ window.CSHL_Projects = (function () {
         '<div style="display:flex;align-items:center;justify-content:space-between">' +
         '<span style="font-size:13px;color:var(--slate-500)">' + new Date(rm.savedAt).toLocaleString(locale) + '</span>' +
         '<span class="row-actions"><button onclick="CSHL_Projects.loadRoom(' + rm.id + ')" title="Mở để chỉnh sửa" style="margin-right:4px"><i data-lucide="pencil" style="width:13px;height:13px"></i></button>' +
-        '<button onclick="CSHL_Projects.deleteRoom(' + rm.id + ')" title="Xoá"><i data-lucide="trash-2" style="width:13px;height:13px"></i></button></span>' +
+        '<button onclick="CSHL_Projects.deleteRoom(' + rm.id + ')" title="Xóa"><i data-lucide="trash-2" style="width:13px;height:13px"></i></button></span>' +
         '</div></div>';
     }).join('');
 
@@ -5265,10 +5265,10 @@ window.CSHL_AI = (function () {
     {k:['u-value','u value','hệ số truyền nhiệt','uwall','u_wall'], r:'U-value (hệ số truyền nhiệt tường/nền) tính từ độ dày và độ dẫn nhiệt panel cách nhiệt: U = 1/(Rsi+d/λ+Rso). Với panel PU/PIR công nghiệp dày 100-150mm, U thường trong khoảng 0.15-0.30 W/m²K — nếu ra ngoài dải này, kiểm tra lại độ dày/vật liệu đã chọn.'},
     {k:['sản phẩm','tải sản phẩm','above freeze','đóng băng','below freeze'], r:'Tải sản phẩm gồm 3 giai đoạn: (1) làm lạnh trên điểm đóng băng, (2) đóng băng (ẩn nhiệt), (3) làm lạnh dưới điểm đóng băng — mỗi giai đoạn dùng đúng Cp riêng (Cp_above/Cp_below khác nhau vì nước đã chuyển pha). Tổng 3 giai đoạn thường chiếm 20-40% tổng tải với kho cấp đông.'},
     {k:['xâm nhập','infiltration','cửa','air exchange'], r:'Tải xâm nhập không khí qua cửa/khe hở tính theo số lần trao đổi khí/ngày hoặc theo diện tích cửa mở × hệ số Gosney-Olama. Nếu tải này >40% tổng tải, thường do cửa mở quá nhiều lần/ngày hoặc thiếu màn khí — nên xem lại vận hành thực tế trước khi tăng công suất máy.'},
-    {k:['hô hấp','respiration','q4','nội bộ'], r:'Tải hô hấp chỉ áp dụng cho rau quả tươi (sản phẩm sống), tính theo mW/kg tuỳ loại và tuỳ nhiệt độ bảo quản — sản phẩm đã cấp đông/chế biến thì tải hô hấp = 0.'},
+    {k:['hô hấp','respiration','q4','nội bộ'], r:'Tải hô hấp chỉ áp dụng cho rau quả tươi (sản phẩm sống), tính theo mW/kg tùy loại và tùy nhiệt độ bảo quản — sản phẩm đã cấp đông/chế biến thì tải hô hấp = 0.'},
     {k:['mật độ tải','w/m3','load density'], r:'Mật độ tải (W/m³) là tổng công suất chia thể tích kho — dùng để kiểm tra nhanh độ hợp lý: kho lạnh thường (0/+4°C) khoảng 5-15 W/m³, kho đông sâu (-18 đến -25°C) khoảng 15-40 W/m³. Ra ngoài dải này nên kiểm tra lại cách nhiệt hoặc tải xâm nhập.'},
     {k:['an toàn','safety factor','hệ số dự phòng'], r:'Hệ số an toàn thường áp dụng 5-20% trên tổng tải trước an toàn — bù cho sai số tính toán và biến động vận hành thực tế. Dưới 5% rủi ro thiếu công suất khi vận hành thực; trên 20% thường là lãng phí đầu tư thiết bị.'},
-    {k:['coil','dàn lạnh','evapcoilvolume','thể tích coil'], r:'Thể tích coil dàn lạnh (L) lấy từ datasheet nhà sản xuất — dùng để tính lượng gas NH3 nạp hệ thống ở Trạm 3/4. Đây là số liệu bắt buộc trước khi xuất dữ liệu sang RefrigDesignNH3.'},
+    {k:['coil','dàn lạnh','evapcoilvolume','thể tích coil'], r:'Thể tích coil dàn lạnh (L) lấy từ datasheet nhà sản xuất — dùng để tính lượng NH3 nạp hệ thống ở Trạm 3/4. Đây là số liệu bắt buộc trước khi xuất dữ liệu sang RefrigDesignNH3.'},
     {k:['tevap','nhiệt độ bay hơi'], r:'Tevap thiết kế của kho thường thấp hơn nhiệt độ phòng (T_room) khoảng 5-8°C — chênh lệch này ảnh hưởng trực tiếp diện tích trao đổi nhiệt dàn lạnh cần thiết. Chênh quá lớn (>10°C) làm giảm độ ẩm phòng quá mức, ảnh hưởng chất lượng sản phẩm.'},
     {k:['thiết bị','equipment','q_selected','gợi ý'], r:'Trạm 2 chỉ tính tải lý thuyết (Q_calc) để tham khảo — không còn chọn thiết bị thực tế tại đây. Việc chọn model/số lượng thiết bị dàn lạnh/tủ đông thực tế (đáp ứng yêu cầu khách hàng) và gán Te tương ứng thực hiện tại Trạm 3 (RefrigDesignNH3), nơi có catalog đầy đủ Te/thể tích coil cho từng thiết bị.'}
   ];
