@@ -5,7 +5,7 @@
 const CACHE_PREFIX = 'CSHLCaculator-';
 // Tiền tố cũ của chính app này (trước khi đổi sang tên repo): vẫn dọn để không để lại cache rác.
 const LEGACY_CACHE_PREFIX = 'cshl-pwa-';
-const CACHE_NAME = CACHE_PREFIX + 'v11';
+const CACHE_NAME = CACHE_PREFIX + 'v12';
 const APP_SHELL = [
   './',
   './index.html',
@@ -20,6 +20,7 @@ const APP_SHELL = [
   './icons/favicon-16.png',
   './assets/nasa-ui/fonts.css',
   './assets/nasa-ui/nasa-ui.js',
+  './assets/climate-vn.js',
   './assets/nasa-ui/fonts/bvp-vi-400.woff2',
   './assets/nasa-ui/fonts/bvp-vi-600.woff2',
   './assets/nasa-ui/fonts/bvp-vi-700.woff2',
